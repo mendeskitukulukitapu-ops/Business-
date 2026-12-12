@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAÇO BUSINESS V7.5 - TUDO JUNTO</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f2f2f2;padding-bottom:100px}
+header{background:#000;color:#fff;text-align:center;padding:12px;position:sticky;top:0;z-index:10}
+header h1{font-size:22px} header h1 span{color:#FFD700}
+header p{color:#FFD700;font-size:11px}
+.topo{background:#fff;padding:10px;display:flex;justify-content:space-between;align-items:center}
+.topo button{background:#000;color:#FFD700;border:0;padding:9px 13px;border-radius:20px;font-weight:bold}
+.notif{position:fixed;top:70px;left:10px;right:10px;background:#000;color:#FFD700;padding:12px;border-radius:10px;text-align:center;z-index:99;display:none;font-weight:bold}
+.painel{background:#000;color:#fff;margin:10px;padding:14px;border-radius:12px}
+.painel h2{color:#FFD700;font-size:16px}
+.painel .nums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px;text-align:center}
+.painel .nums div{background:#222;padding:10px;border-radius:8px}
+.painel .nums b{font-size:16px;color:#FFD700;display:block}
+.painel .nums span{font-size:11px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px;background:#fff;position:sticky;top:62px;z-index:9}
+.tabs button{white-space:nowrap;border:1px solid #000;background:#fff;padding:9px 14px;border-radius:20px;font-weight:bold}
+.tabs button.ativo{background:#000;color:#FFD700}
+.pagina{display:none}
+.pagina.ativa{display:block}
+.paginaLogin{display:none;background:#fff;margin:10px;padding:15px;border-radius:10px}
+.paginaLogin.ativa{display:block}
+.paginaLogin input{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:8px}
+.paginaLogin button{width:100%;padding:13px;border:0;border-radius:8px;font-weight:bold;margin-top:6px}
+.busca{padding:10px;background:#fff;display:flex;gap:8px}
+.busca input{flex:1;padding:12px;border-radius:8px;border:1px solid #ccc}
+.busca button{background:#FF0000;color:#fff;border:0;padding:12px;border-radius:8px;font-weight:bold}
+.banner{background:#FF0000;color:#fff;margin:10px;padding:12px;border-radius:10px;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+.card{background:#fff;border-radius:10px;padding:10px;text-align:center}
+.card img{width:100%;height:110px;object-fit:cover;border-radius:8px;background:#ddd;display:block}
+.card video{width:100%;height:110px;object-fit:cover;border-radius:8px;background:#000;display:block}
+.card .foto{font-size:50px}
+.card h3{font-size:13px;margin:5px 0}
+.card p{font-size:11px;color:#666}
+.preco{color:#FF0000;font-weight:bold;margin:5px 0}
+.views{font-size:11px;background:#FFD700;padding:3px 8px;border-radius:10px;font-weight:bold;display:inline-block}
+.card button{background:#25D366;color:#fff;border:0;width:100%;padding:9px;border-radius:8px;font-weight:bold;margin-top:4px}
+.card .del{background:#eee;color:#000}
+.card .share{background:#1877F2;color:#fff}
+.form input,.form select{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
+.form button{width:100%;padding:13px;background:#000;color:#FFD700;border:0;border-radius:8px;font-weight:bold;margin-top:5px}
+.secao{background:#fff;margin:10px;padding:12px;border-radius:10px}
+.noticia{background:#fff;margin:0 10px 10px;padding:12px;border-radius:10px;border-left:5px solid #FFD700}
+.musicCard{background:#fff;margin:10px;padding:12px;border-radius:10px}
+.musicCard audio{width:100%;margin-top:8px}
+.musicCard button{background:#000;color:#FFD700;border:0;padding:9px 14px;border-radius:20px;font-weight:bold}
+.creatorCard{background:#fff;margin:10px;padding:12px;border-radius:10px;text-align:center}
+.creatorCard .avatar{font-size:50px}
+.creatorCard video{width:100%;max-height:220px;border-radius:10px;background:#000;margin:8px 0}
+.jobCard{background:#fff;margin:10px;padding:12px;border-radius:10px;border-left:5px solid #25D366}
+#preview{width:100%;height:110px;object-fit:cover;border-radius:8px;display:none;margin:5px 0}
+#previewVideo{width:100%;height:150px;border-radius:8px;display:none;margin:5px 0;background:#000}
+#previewCreatorVideo{width:100%;height:150px;border-radius:8px;display:none;margin:5px 0;background:#000}
+#previewAudio{width:100%;display:none;margin:5px 0}
+</style>
+</head>
+<body>
+<header><h1>RAÇO <span>BUSINESS</span> V7.5</h1><p>Market • Music • Creators • Jobs • Food • News</p></header>
+<div id="notif" class="notif"></div>
+<div class="topo"><span id="userTxt">👤 Olá, Visitante</span><button id="btnEntrar">ENTRAR</button></div>
+<div id="pagLogin" class="paginaLogin"><h2>👤 Entrar</h2><input id="loginNome" placeholder="Teu Nome"><input id="loginWhats" placeholder="Teu WhatsApp" type="tel"><input id="loginBairro" placeholder="Teu Bairro"><button id="btnFazerLogin" style="background:#000;color:#FFD700">ENTRAR ✅</button><button id="btnFecharLogin" style="background:#eee;color:#000">Fechar</button></div>
+<div id="pagPagar" class="paginaLogin"><h2>💰 Carregar Saldo - 250 Kz</h2><button id="btnUnitel" style="background:#FF0000;color:#fff">Unitel Money - 250 Kz</button><button id="btnMulticaixa" style="background:#FFD700;color:#000">Multicaixa - 250 Kz</button><button id="btnFecharPagar" style="background:#eee;color:#000">Fechar</button></div>
+<div class="painel"><h2>📊 MEU PAINEL - <span id="painelNome">Mendes</span></h2><div class="nums"><div><b id="pGanhos">0 Kz</b><span>💰 Ganhaste</span></div><div><b id="pProdutos">0</b><span>📦 Produtos</span></div><div><b id="pViews">0</b><span>👁️ Viram</span></div></div><div class="nums"><div><b id="pSaldo">0 Kz</b><span>Saldo</span></div><div><b id="pMeus">0</b><span>Meus</span></div><div><b id="pJobs">0</b><span>Jobs</span></div></div></div>
+<div class="tabs" id="tabs">
+<button class="ativo" onclick="mudarAba('market',this)">🛒 Market</button>
+<button onclick="mudarAba('music',this)">🎵 Music</button>
+<button onclick="mudarAba('creators',this)">🎥 Creators</button>
+<button onclick="mudarAba('jobs',this)">💼 Jobs</button>
+<button onclick="mudarAba('food',this)">🍲 Food</button>
+<button onclick="mudarAba('news',this)">📰 News</button>
+</div>
+<div id="aba-market" class="pagina ativa">
+<div class="busca"><input id="busca" placeholder="O que queres comprar?"><button onclick="pesquisar()">Buscar</button></div>
+<div class="banner"><b>Vende em 1 dia - Só 250 Kz/dia</b><br>Saldo: <span id="saldoTxt">0 Kz</span> | 👁️ <span id="totalViews">0</span></div>
+<div class="grid" id="lista"></div>
+<div class="secao"><h2>➕ Publicar Produto</h2><div class="form">
+<input id="nNome" placeholder="Nome - Ex: Terreno Kikolo">
+<input id="nPreco" placeholder="Preço - só número">
+<select id="nCat"><option value="terrenos">Terrenos</option><option value="telefones">Telefones</option><option value="carros">Carros</option><option value="roupas">Roupas</option></select>
+<select id="nLocal"><option>Camama</option><option>Benfica</option><option>Simione</option><option>Viana</option><option>Kikolo</option><option>Cacuaco</option></select>
+<label style="font-size:13px;font-weight:bold">📸 Foto OU 🎥 Vídeo da galeria:</label>
+<input type="file" id="nFotoFile" accept="image/*,video/*"><img id="preview"><video id="previewVideo" controls></video>
+<button id="btnPublicar">PUBLICAR - 250 Kz</button><button id="btnCarregar" style="background:#25D366;color:#fff">💰 CARREGAR SALDO</button>
+</div></div>
+</div>
+<div id="aba-music" class="pagina">
+<div class="secao"><h2>🎵 Raço Music - Ouve talento do bairro</h2><p style="font-size:13px;color:#666">🌍 Agora a música aparece em TODOS os telefones! Música completa, sem limite.</p><p id="musicStatus" style="font-size:12px;color:#0a7a42">A ligar à nuvem...</p></div>
+<div id="listaMusic"></div>
+<div class="secao"><h2>➕ Publicar Música</h2><div class="form"><input id="mTitulo" placeholder="Nome da música - Ex: Romance"><input id="mArtista" placeholder="Teu nome artístico"><label style="font-size:13px;font-weight:bold">🎵 Escolhe o áudio / MP3 COMPLETO:</label><input type="file" id="mAudio" accept="audio/*"><audio id="previewAudio" controls></audio><p id="upMusic" style="font-size:12px;color:#0a7a42"></p><button onclick="addMusic()">PUBLICAR MÚSICA PARA TODOS - GRÁTIS 🌍</button></div></div>
+</div>
+<div id="aba-creators" class="pagina">
+<div class="secao"><h2>🎥 Raço Creators - Vídeos do bairro</h2><p style="font-size:13px;color:#666">Publica vídeo e ganha por visualização.</p></div>
+<div id="listaCreators"></div>
+<div class="secao"><h2>➕ Publicar Vídeo</h2><div class="form"><input id="cTitulo" placeholder="Título do vídeo - Ex: Dia no Kikolo"><input type="file" id="cVideo" accept="video/*"><video id="previewCreatorVideo" controls></video><p id="upCreator" style="font-size:12px;color:#0a7a42"></p><button onclick="addCreator()">PUBLICAR VÍDEO</button></div></div>
+</div>
+<div id="aba-jobs" class="pagina">
+<div class="secao"><h2>💼 Raço Jobs - Trabalhos no bairro</h2><p style="font-size:13px;color:#666">Precisas de pedreiro? Publica aqui.</p></div>
+<div id="listaJobs"></div>
+<div class="secao"><h2>➕ Publicar Trabalho</h2><div class="form"><input id="jTitulo" placeholder="Ex: Preciso de pedreiro no Camama"><input id="jSalario" placeholder="Salário - Ex: 50.000 Kz/mês"><select id="jLocal"><option>Camama</option><option>Benfica</option><option>Simione</option><option>Viana</option><option>Kikolo</option></select><button onclick="addJob()">PUBLICAR TRABALHO - 100 Kz</button></div></div>
+</div>
+<div id="aba-food" class="pagina">
+<div class="secao"><h2>🍲 Raço Food - Comida do bairro</h2><p style="font-size:13px;color:#666">Funge, bolo, frango, kissangua.</p></div>
+<div class="grid" id="listaFood"></div>
+<div class="secao"><h2>➕ Publicar Comida</h2><div class="form"><input id="fNome" placeholder="Ex: Funge com carne"><input id="fPreco" placeholder="Preço - Ex: 1500"><button onclick="addFood()">PUBLICAR COMIDA</button></div></div>
+</div>
+<div id="aba-news" class="pagina">
+<div class="secao"><h2>📰 Raço News - Hoje às 7h</h2></div>
+<div id="listaNews"></div>
+</div>
+<script>
+// ===== SUPABASE - NUVEM =====
+var SUPA_URL="https://vyxgazgovkhgcrebfakp.supabase.co";
+var SUPA_KEY="sb_publishable_FeH9wqsqhFrhMvBhNpaebA_nlDB7qkP";
+async function supaUpload(bucket, file){
+  var nome = Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  var res = await fetch(SUPA_URL+"/storage/v1/object/"+bucket+"/"+nome, {method:"POST", headers:{"apikey":SUPA_KEY,"Authorization":"Bearer "+SUPA_KEY,"Content-Type":file.type}, body:file});
+  if(!res.ok) throw new Error(await res.text());
+  return SUPA_URL+"/storage/v1/object/public/"+bucket+"/"+nome;
+}
+async function carregarMusicasNuvem(){
+  try{
+    var r = await fetch(SUPA_URL+"/rest/v1/musicas?select=*&order=created_at.desc", {headers:{"apikey":SUPA_KEY,"Authorization":"Bearer "+SUPA_KEY}});
+    if(!r.ok) throw new Error("tabela");
+    var dados = await r.json();
+    if(dados.length>0){
+      musicas = dados.map(function(m){ return {id:m.id, titulo:m.titulo, artista:m.artista, views:m.views||1, emoji:m.emoji||"🎵", audio:m.audio_url, nuvem:true}; });
+      document.getElementById("musicStatus").innerText = "✅ Ligado à nuvem • "+musicas.length+" músicas em todos os telefones";
+    } else {
+      document.getElementById("musicStatus").innerText = "✅ Ligado à nuvem • Ainda sem músicas, publica a primeira!";
+    }
+    mostrarMusic(); atualizar();
+  }catch(e){ document.getElementById("musicStatus").innerText = "⚠️ Sem nuvem (só neste telefone). Corre o SQL no Supabase!"; mostrarMusic(); }
+}
+// ===== IndexedDB para vídeos locais grandes =====
+var dbIDB=null;
+function abrirIDB(cb){ var req=indexedDB.open("raco_db",1); req.onupgradeneeded=function(e){ var db=e.target.result; if(!db.objectStoreNames.contains("files")) db.createObjectStore("files"); }; req.onsuccess=function(e){ dbIDB=e.target.result; if(cb)cb(); }; req.onerror=function(){ if(cb)cb(); }; }
+function guardarFicheiro(chave, blob, cb){ if(!dbIDB){ if(cb)cb(); return; } var tx=dbIDB.transaction(["files"],"readwrite"); tx.objectStore("files").put(blob,chave); tx.oncomplete=function(){ if(cb)cb(); }; }
+function lerFicheiro(chave, cb){ if(!dbIDB){ cb(null); return; } var tx=dbIDB.transaction(["files"],"readonly"); var req=tx.objectStore("files").get(chave); req.onsuccess=function(){ cb(req.result||null); }; req.onerror=function(){ cb(null); }; }
+abrirIDB(function(){ mostrarCreators(); });
+var produtos = JSON.parse(localStorage.getItem("raco_v7")) || [
+{emoji:"🏠",nome:"Terreno Camama 20x20",preco:"2.500.000 Kz",local:"Camama",cat:"terrenos",img:"",vendedor:"Raço",views:125},
+{emoji:"📱",nome:"iPhone 11",preco:"180.000 Kz",local:"Simione",cat:"telefones",img:"",vendedor:"Raço",views:89},
+{emoji:"🚗",nome:"Toyota Corolla",preco:"7.500.000 Kz",local:"Viana",cat:"carros",img:"",vendedor:"Raço",views:210},
+{emoji:"👕",nome:"T-shirt Benfica",preco:"2.500 Kz",local:"Benfica",cat:"roupas",img:"",vendedor:"Mendes",views:47},
+];
+var musicas = JSON.parse(localStorage.getItem("raco_music")) || [
+{titulo:"Vida no Camama",artista:"Nando Camama",views:520,emoji:"🎤"},
+{titulo:"Benfica Não Dorme",artista:"Mendes Benfica",views:310,emoji:"🎧"},
+{titulo:"Kikolo Boys",artista:"Djay Kikolo",views:890,emoji:"🎵"},
+];
+var creators = JSON.parse(localStorage.getItem("raco_creators")) || [
+{titulo:"Dia no Kikolo - Mercado",autor:"Mendes",views:1200,emoji:"🎥"},
+{titulo:"Como vender rápido",autor:"Raço",views:850,emoji:"📹"},
+];
+var jobs = JSON.parse(localStorage.getItem("raco_jobs")) || [
+{titulo:"Preciso de Pedreiro no Camama",salario:"50.000 Kz/mês",local:"Camama",views:45},
+{titulo:"Empregada Doméstica - Benfica",salario:"40.000 Kz/mês",local:"Benfica",views:78},
+{titulo:"Motorista de Táxi - Viana",salario:"60.000 Kz/mês",local:"Viana",views:32},
+];
+var foods = JSON.parse(localStorage.getItem("raco_food")) || [
+{nome:"Funge com Carne",preco:"1.500 Kz",local:"Camama",emoji:"🍲",views:120},
+{nome:"Bolo de Chocolate",preco:"2.000 Kz",local:"Benfica",emoji:"🍰",views:95},
+{nome:"Frango Grelhado",preco:"3.000 Kz",local:"Simione",emoji:"🍗",views:210},
+];
+var noticias = [
+{titulo:"📰 Gasolina hoje: 300 Kz/litro",resumo:"Preço atualizado.",texto:"Gasolina: 300 Kz/litro\nGasóleo: 200 Kz/litro\nDica: Táxi partilhado poupa 500 Kz/semana."},
+{titulo:"📰 Petróleo subiu",resumo:"Entende em 1 min.",texto:"Petróleo subiu. Angola ganha mais. Não aumentes preço já."},
+{titulo:"⚽ Petro de Luanda ganhou",resumo:"Resultado de ontem.",texto:"Petro ganhou 2-0. Próximo jogo sábado no 11 de Novembro."},
+];
+var saldo=parseInt(localStorage.getItem("raco_saldo7")||"0"); var user=localStorage.getItem("raco_user7")||""; var ganhos=parseInt(localStorage.getItem("raco_ganhos7")||"0"); var fotoTemp=""; var videoTemp=""; var videoCreatorFile=null; var audioFile=null;
+function showNotif(t){ var n=document.getElementById("notif"); n.innerText=t; n.style.display="block"; setTimeout(function(){ n.style.display="none"; },3500); }
+function mudarAba(nome,btn){ document.querySelectorAll(".pagina").forEach(function(p){ p.classList.remove("ativa"); }); document.getElementById("aba-"+nome).classList.add("ativa"); document.querySelectorAll(".tabs button").forEach(function(b){ b.classList.remove("ativo"); }); btn.classList.add("ativo"); window.scrollTo(0,0); }
+function atualizar(){ document.getElementById("saldoTxt").innerText=saldo+" Kz"; document.getElementById("userTxt").innerText=user?"👤 Olá, "+user:"👤 Olá, Visitante"; document.getElementById("painelNome").innerText=user||"Mendes"; var total=0; for(var i=0;i<produtos.length;i++) total+=produtos[i].views||0; document.getElementById("totalViews").innerText=total; document.getElementById("pGanhos").innerText=ganhos+" Kz"; document.getElementById("pProdutos").innerText=produtos.length; document.getElementById("pViews").innerText=total; document.getElementById("pSaldo").innerText=saldo+" Kz"; document.getElementById("pMeus").innerText=produtos.filter(function(p){return p.vendedor===user}).length; document.getElementById("pJobs").innerText=jobs.length; }
+function salvarAll(){ try{ localStorage.setItem("raco_v7",JSON.stringify(produtos)); }catch(e){} localStorage.setItem("raco_saldo7",saldo); localStorage.setItem("raco_ganhos7",ganhos); try{ localStorage.setItem("raco_music",JSON.stringify(musicas)); }catch(e){} try{ localStorage.setItem("raco_creators",JSON.stringify(creators)); }catch(e){} localStorage.setItem("raco_jobs",JSON.stringify(jobs)); localStorage.setItem("raco_food",JSON.stringify(foods)); }
+function midiaMarket(p){ if(p.video) return '<video src="'+p.video+'" controls></video>'; if(p.img) return '<img src="'+p.img+'">'; return '<div class="foto">'+p.emoji+'</div>'; }
+function mostrarMarket(){ document.getElementById("lista").innerHTML=produtos.map(function(p,i){ return '<div class="card">'+midiaMarket(p)+'<h3>'+p.nome+'</h3><p>'+p.local+' • '+p.vendedor+'</p><div class="preco">'+p.preco+'</div><span class="views">👁️ '+p.views+'</span><br><button onclick="comprar(\''+p.nome+'\')">Comprar</button><button style="background:#1877F2" onclick="partilhar('+i+')">📤 Partilhar</button><button class="del" onclick="apagar('+i+')">Apagar</button></div>'; }).join(""); }
+function mostrarMusic(){ document.getElementById("listaMusic").innerHTML=musicas.map(function(m,i){ var player = m.audio ? '<audio src="'+m.audio+'" controls preload="none" style="width:100%;margin-top:8px"></audio>' : '<p style="font-size:12px;color:#999;margin-top:6px">Sem áudio - só demonstração</p>'; return '<div class="musicCard"><div style="display:flex;gap:10px;align-items:center"><div style="font-size:40px">'+m.emoji+'</div><div style="flex:1"><b>'+m.titulo+'</b><br><span style="font-size:12px;color:#666">'+m.artista+' • 👁️ '+m.views+' ouviram '+(m.nuvem?'🌍':'')+'</span></div><button onclick="ouvirMusic('+i+')">▶️ Ouvir</button></div>'+player+'</div>'; }).join(""); }
+async function ouvirMusic(i){ musicas[i].views++; salvarAll(); mostrarMusic(); atualizar(); showNotif("🎵 A ouvir: "+musicas[i].titulo); var audios=document.querySelectorAll("#listaMusic audio"); if(audios[i] && musicas[i].audio){ audios[i].play(); } if(musicas[i].id){ try{ await fetch(SUPA_URL+"/rest/v1/musicas?id=eq."+musicas[i].id, {method:"PATCH", headers:{"apikey":SUPA_KEY,"Authorization":"Bearer "+SUPA_KEY,"Content-Type":"application/json","Prefer":"return=minimal"}, body:JSON.stringify({views:musicas[i].views})}); }catch(e){} } }
+async function addMusic(){
+  var t=document.getElementById("mTitulo").value; var a=document.getElementById("mArtista").value||user||"Artista";
+  if(!t){ alert("Escreve nome da música!"); return; }
+  if(!audioFile){ alert("Escolhe o ficheiro de áudio!"); return; }
+  document.getElementById("upMusic").innerText="⏳ A carregar para a nuvem... espera...";
+  try{
+    var url = await supaUpload("musicas", audioFile);
+    var res = await fetch(SUPA_URL+"/rest/v1/musicas", {method:"POST", headers:{"apikey":SUPA_KEY,"Authorization":"Bearer "+SUPA_KEY,"Content-Type":"application/json","Prefer":"return=representation"}, body:JSON.stringify({titulo:t, artista:a, views:1, emoji:"🎵", audio_url:url})});
+    if(!res.ok) throw new Error(await res.text());
+    document.getElementById("upMusic").innerText="✅ Música na nuvem! Todos vão ouvir!";
+    audioFile=null; document.getElementById("mTitulo").value=""; document.getElementById("mAudio").value=""; document.getElementById("previewAudio").style.display="none";
+    carregarMusicasNuvem(); alert("Música publicada para TODOS! 🌍✅");
+  }catch(e){ document.getElementById("upMusic").innerText="❌ Falhou: "+e.message+" - Vê se correste o SQL e criaste o bucket musicas public!"; alert("Falhou! Corre o SQL no Supabase primeiro!"); }
+}
+function mostrarCreators(){ var html = creators.map(function(c,i){ var midia = ''; if(c.video) midia = '<video src="'+c.video+'" controls></video>'; else if(c.fileKey) midia = '<video controls data-key="'+c.fileKey+'"></video>'; else midia = '<div class="avatar">'+c.emoji+'</div>'; return '<div class="creatorCard">'+midia+'<b>'+c.titulo+'</b><br><span style="font-size:12px;color:#666">'+c.autor+' • 👁️ '+c.views+' viram</span><br><button onclick="verCreator('+i+')" style="background:#000;color:#FFD700;border:0;padding:10px 20px;border-radius:20px;font-weight:bold;margin-top:8px">▶️ Ver Vídeo</button></div>'; }).join(""); document.getElementById("listaCreators").innerHTML = html; document.querySelectorAll("#listaCreators video[data-key]").forEach(function(v){ lerFicheiro(v.getAttribute("data-key"), function(blob){ if(blob) v.src = URL.createObjectURL(blob); }); }); }
+function verCreator(i){ creators[i].views++; salvarAll(); mostrarCreators(); showNotif("🎥 "+creators[i].views+" pessoas viram! Ganhaste 10 Kz!"); }
+function addCreator(){ var t=document.getElementById("cTitulo").value; if(!t){ alert("Escreve título!"); return; } if(!videoCreatorFile){ alert("Escolhe um vídeo!"); return; } var key="video_"+Date.now(); creators.unshift({titulo:t,autor:user||"Criador",views:1,emoji:"🎥",fileKey:key}); salvarAll(); guardarFicheiro(key, videoCreatorFile, function(){ mostrarCreators(); alert("Vídeo publicado! ✅"); }); videoCreatorFile=null; document.getElementById("cTitulo").value=""; document.getElementById("cVideo").value=""; document.getElementById("previewCreatorVideo").style.display="none"; document.getElementById("upCreator").innerText=""; }
+function mostrarJobs(){ document.getElementById("listaJobs").innerHTML=jobs.map(function(j,i){ return '<div class="jobCard"><b>'+j.titulo+'</b><br><span style="font-size:13px">💰 '+j.salario+' • 📍 '+j.local+' • 👁️ '+j.views+'</span><br><button onclick="candidatar('+i+')" style="background:#25D366;color:#fff;border:0;padding:10px;width:100%;border-radius:8px;font-weight:bold;margin-top:8px">Candidatar no WhatsApp</button></div>'; }).join(""); }
+function candidatar(i){ jobs[i].views++; salvarAll(); mostrarJobs(); window.open("https://wa.me/244951903914?text=Quero candidatar para: "+jobs[i].titulo); }
+function addJob(){ var t=document.getElementById("jTitulo").value; var s=document.getElementById("jSalario").value; if(!t){ alert("Escreve o trabalho!"); return; } jobs.unshift({titulo:t,salario:s||"A combinar",local:document.getElementById("jLocal").value,views:1}); salvarAll(); mostrarJobs(); atualizar(); alert("Trabalho publicado! ✅"); }
+function mostrarFood(){ document.getElementById("listaFood").innerHTML=foods.map(function(f,i){ return '<div class="card"><div class="foto">'+f.emoji+'</div><h3>'+f.nome+'</h3><p>'+f.local+'</p><div class="preco">'+f.preco+'</div><span class="views">👁️ '+f.views+'</span><br><button onclick="comprarFood('+i+')">Comprar Comida</button></div>'; }).join(""); }
+function comprarFood(i){ foods[i].views++; salvarAll(); mostrarFood(); window.open("https://wa.me/244951903914?text=Quero comprar: "+foods[i].nome+" - "+foods[i].preco); }
+function addFood(){ var n=document.getElementById("fNome").value; var p=document.getElementById("fPreco").value; if(!n){ alert("Escreve nome da comida!"); return; } foods.unshift({nome:n,preco:p+" Kz",local:user||"Camama",emoji:"🍲",views:1}); salvarAll(); mostrarFood(); alert("Comida publicada! ✅"); }
+function mostrarNews(){ document.getElementById("listaNews").innerHTML=noticias.map(function(n,i){ return '<div class="noticia"><h3>'+n.titulo+'</h3><p>'+n.resumo+'</p><button onclick="lerNews('+i+')">Ler Completa →</button></div>'; }).join(""); }
+function lerNews(i){ alert(noticias[i].titulo+"\n\n"+noticias[i].texto); }
+function pesquisar(){ var t=document.getElementById("busca").value.toLowerCase(); var lista=produtos.filter(function(p){return p.nome.toLowerCase().indexOf(t)>-1}); document.getElementById("lista").innerHTML=lista.map(function(p){ return '<div class="card">'+midiaMarket(p)+'<h3>'+p.nome+'</h3><div class="preco">'+p.preco+'</div></div>'; }).join("")||"<p style='padding:10px'>Nada.</p>"; }
+function comprar(n){ window.open("https://wa.me/244951903914?text=Quero comprar: "+n); }
+function apagar(i){ if(confirm("Apagar?")){ produtos.splice(i,1); salvarAll(); mostrarMarket(); atualizar(); } }
+function partilhar(i){ produtos[i].views++; salvarAll(); mostrarMarket(); atualizar(); showNotif("Partilhaste! +1 view"); var p=produtos[i]; window.open("https://wa.me/?text="+encodeURIComponent("🔥 RAÇO BUSINESS\n"+p.nome+" - "+p.preco+" - "+p.local+" - Já visto por "+p.views+" pessoas! WhatsApp 951 903 914")); }
+document.getElementById("btnEntrar").addEventListener("click", function(){ document.getElementById("pagLogin").classList.add("ativa"); });
+document.getElementById("btnFecharLogin").addEventListener("click", function(){ document.getElementById("pagLogin").classList.remove("ativa"); });
+document.getElementById("btnFazerLogin").addEventListener("click", function(){ var nome=document.getElementById("loginNome").value.trim(); var whats=document.getElementById("loginWhats").value.trim(); if(!nome||!whats){ alert("Preenche nome e WhatsApp!"); return; } user=nome; localStorage.setItem("raco_user7",nome); document.getElementById("pagLogin").classList.remove("ativa"); atualizar(); showNotif("Bem-vindo "+nome+" ✅"); });
+document.getElementById("btnCarregar").addEventListener("click", function(){ document.getElementById("pagPagar").classList.add("ativa"); });
+document.getElementById("btnFecharPagar").addEventListener("click", function(){ document.getElementById("pagPagar").classList.remove("ativa"); });
+document.getElementById("btnUnitel").addEventListener("click", function(){ saldo+=250; ganhos+=250; salvarAll(); atualizar(); document.getElementById("pagPagar").classList.remove("ativa"); showNotif("💰 +250 Kz Unitel Money! Saldo: "+saldo); });
+document.getElementById("btnMulticaixa").addEventListener("click", function(){ saldo+=250; ganhos+=250; salvarAll(); atualizar(); document.getElementById("pagPagar").classList.remove("ativa"); showNotif("💰 +250 Kz Multicaixa! Saldo: "+saldo); });
+document.getElementById("nFotoFile").addEventListener("change", function(e){ var f=e.target.files[0]; if(!f) return; if(f.type.startsWith("video/")){ if(f.size>900000){ alert("Vídeo do Market muito grande! Usa Creators."); e.target.value=""; return; } var r=new FileReader(); r.onload=function(ev){ videoTemp=ev.target.result; fotoTemp=""; document.getElementById("preview").style.display="none"; var pv=document.getElementById("previewVideo"); pv.src=videoTemp; pv.style.display="block"; }; r.readAsDataURL(f); return; } var r2=new FileReader(); r2.onload=function(ev){ var img=new Image(); img.onload=function(){ var c=document.createElement("canvas"); var max=600; var w=img.width,h=img.height; if(w>h){ if(w>max){ h=h*max/w; w=max; } }else{ if(h>max){ w=w*max/h; h=max; } } c.width=w; c.height=h; c.getContext("2d").drawImage(img,0,0,w,h); fotoTemp=c.toDataURL("image/jpeg",0.6); videoTemp=""; document.getElementById("previewVideo").style.display="none"; document.getElementById("preview").src=fotoTemp; document.getElementById("preview").style.display="block"; }; img.src=ev.target.result; }; r2.readAsDataURL(f); });
+document.getElementById("mAudio").addEventListener("change", function(e){ var f=e.target.files[0]; if(!f) return; audioFile=f; var pa=document.getElementById("previewAudio"); pa.src=URL.createObjectURL(f); pa.style.display="block"; document.getElementById("upMusic").innerText="✅ Música escolhida ("+(f.size/1024/1024).toFixed(1)+" MB) - Carrega em PUBLICAR para ir para a nuvem!"; });
+document.getElementById("cVideo").addEventListener("change", function(e){ var f=e.target.files[0]; if(!f) return; videoCreatorFile=f; var pv=document.getElementById("previewCreatorVideo"); pv.src=URL.createObjectURL(f); pv.style.display="block"; document.getElementById("upCreator").innerText="✅ Vídeo escolhido ("+(f.size/1024/1024).toFixed(1)+" MB)"; });
+document.getElementById("btnPublicar").addEventListener("click", function(){ var nome=document.getElementById("nNome").value; var precoRaw=document.getElementById("nPreco").value; if(!nome||!precoRaw){ alert("Falta nome e preço!"); return; } if(!user){ alert("Entra primeiro!"); document.getElementById("pagLogin").classList.add("ativa"); return; } if(saldo<250){ alert("Saldo insuficiente!"); document.getElementById("pagPagar").classList.add("ativa"); return; } var num=parseInt(precoRaw.replace(/[^0-9]/g,"")); var preco=num.toLocaleString("pt-PT")+" Kz"; saldo-=250; var cat=document.getElementById("nCat").value; var local=document.getElementById("nLocal").value; var emoji=cat==="terrenos"?"🏠":cat==="telefones"?"📱":cat==="carros"?"🚗":"👗"; produtos.unshift({emoji:emoji,nome:nome,preco:preco,local:local,cat:cat,img:fotoTemp,video:videoTemp,vendedor:user,views:1}); salvarAll(); mostrarMarket(); atualizar(); showNotif("✅ Publicado! "+nome); fotoTemp=""; videoTemp=""; document.getElementById("preview").style.display="none"; document.getElementById("previewVideo").style.display="none"; document.getElementById("nNome").value=""; document.getElementById("nPreco").value=""; });
+atualizar(); mostrarMarket(); mostrarMusic(); mostrarCreators(); mostrarJobs(); mostrarFood(); mostrarNews();
+carregarMusicasNuvem();
+setTimeout(function(){ showNotif("🎵 Nova música no Raço Music: Kikolo Boys - 890 ouviram!"); }, 4000);
+</script>
+</body>
+</html>
