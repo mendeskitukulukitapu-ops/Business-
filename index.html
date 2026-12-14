@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GD Music V7.6</title>
+<title>GD Music V7.7</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f0f1a;color:#fff;padding-bottom:80px}header{background:#1a1a2e;padding:15px;text-align:center;position:sticky;top:0;z-index:10}header b{font-size:22px}header b span{color:#ff2d55}.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:#1a1a2e;border-top:1px solid #333}.tabs button{flex:1;background:none;border:none;color:#aaa;padding:14px;font-size:14px}.tabs button.on{color:#ff2d55;border-top:3px solid #ff2d55}.sec{display:none;padding:15px}.sec.on{display:block}.card{background:#1e1e32;border-radius:14px;padding:12px;margin-bottom:12px}.card img{width:100%;height:180px;object-fit:cover;border-radius:10px;background:#333}input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#222;color:#fff}button.btn{width:100%;padding:13px;background:#ff2d55;color:#fff;border:none;border-radius:12px;font-weight:bold;font-size:16px}audio,video{width:100%;margin-top:8px}.ok{color:#00ff88}.err{color:#ff5555;font-size:13px;word-break:break-all}</style></head>
 <body>
-<header><b>GD <span>MUSIC</span> V7.6</b><div id="status" style="font-size:12px">A ligar...</div></header>
+<header><b>GD <span>MUSIC</span> V7.7</b><div id="status" style="font-size:12px">A ligar...</div></header>
 
 <div id="sMusic" class="sec on">
 <div class="card"><h3>📤 Publicar Música</h3>
@@ -26,8 +26,8 @@
 <div class="tabs"><button class="on" onclick="tab('sMusic',this)">🎵 Music</button><button onclick="tab('sVideo',this)">🎬 Vídeos</button><button onclick="tab('sChat',this)">💬 Chat</button></div>
 
 <script>
-const SUPA_URL="https://qjbbgvcfmkxhhcbpqoob.supabase.co";
-const SUPA_KEY="sb_publishable_Uu5H6cP9Bv8E5dJwIwU0Wg_nT1Jq1mX";
+const SUPA_URL="https://vyxgazgovkhgcrebfakp.supabase.co";
+const SUPA_KEY="sb_publishable_FeH9wqsqhFrhMvBhNpaebA_nlDB7qkP";
 const supa = window.supabase.createClient(SUPA_URL, SUPA_KEY);
 
 function tab(id,el){document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));el.classList.add('on'); if(id=='sMusic') carregarMusicas(); if(id=='sVideo') carregarVideos(); if(id=='sChat') carregarChat();}
@@ -41,20 +41,17 @@ async function pubMusica(){
  log.innerHTML='⏳ A enviar para a nuvem... NÃO FECHES';
  try{
    const nome=Date.now()+'_'+f.name.replace(/[^a-zA-Z0-9._-]/g,'_');
-   // 1. UPLOAD com biblioteca oficial
-   const {data:up,error:upErr}=await supa.storage.from('musicas').upload(nome,f,{upsert:true,contentType:f.type});
+   const {data:up,[STRIPPED] supa.storage.from('musicas').upload(nome,f,{upsert:true,contentType:f.type});
    if(upErr) throw upErr;
-   const {data:pub}=supa.storage.from('musicas').getPublicUrl(nome);
-   // 2. CAPA (opcional)
+   const {data:[STRIPPED]
    let capa='';
    const cf=document.getElementById('mCapa').files[0];
    if(cf){ const cn='capa_'+Date.now()+'_'+cf.name.replace(/[^a-zA-Z0-9._-]/g,'_'); const r=await supa.storage.from('musicas').upload(cn,cf,{upsert:true}); if(!r.error){ capa=supa.storage.from('musicas').getPublicUrl(cn).data.publicUrl; } }
-   // 3. GUARDAR NA TABELA
    const {error:dbErr}=await supa.from('musicas').insert([{titulo:titulo,artista:artista,url:pub.publicUrl,capa:capa,likes:0}]);
    if(dbErr) throw dbErr;
    log.innerHTML='<span class="ok">✅ Música na nuvem! Abre noutro telefone para ver!</span>';
    carregarMusicas();
- }catch(e){ console.log(e); log.innerHTML='<span class="err">❌ ERRO VERDADEIRO: '+(e.message||e)+'<br>Código: '+(e.code||'')+'<br>Tira print disto!</span>'; alert('Erro: '+e.message); }
+ }catch(e){ console.log(e); log.innerHTML='<span class="err">❌ ERRO: '+(e.message||e)+'<br>Código: '+(e.code||'')+'</span>'; alert('Erro: '+e.message); }
 }
 
 async function carregarMusicas(){
@@ -71,7 +68,7 @@ async function pubVideo(){
  const log=document.getElementById('upVideo'); log.innerHTML='⏳ A enviar...';
  try{ const nome=Date.now()+'_'+f.name.replace(/[^a-zA-Z0-9._-]/g,'_');
   const {error:upErr}=await supa.storage.from('videos').upload(nome,f,{upsert:true}); if(upErr) throw upErr;
-  const {data:pub}=supa.storage.from('videos').getPublicUrl(nome);
+  const {data:[STRIPPED]
   const {error:dbErr}=await supa.from('videos').insert([{titulo:document.getElementById('vTitulo').value||f.name,url:pub.publicUrl,likes:0}]); if(dbErr) throw dbErr;
   log.innerHTML='<span class="ok">✅ Vídeo na nuvem!</span>'; carregarVideos();
  }catch(e){ log.innerHTML='<span class="err">❌ '+e.message+'</span>'; }
